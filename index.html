@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서강식 — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#hero">본문으로 건너뛰기</a>
+  <header>
+    <nav class="nav" aria-label="주 네비게이션">
+      <a class="logo" href="#hero">서강식</a>
+      <button class="hamburger" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="primary-menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <ul id="primary-menu" class="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="테마 전환 (라이트/다크)" aria-pressed="false">🌓</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="section hero">
+      <h1>안녕하세요, <span class="accent">서강식</span>입니다</h1>
+      <p>법학 → 1인 기업가 → AI 위작검증 서비스(이볼라르) 운영자.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="#contact">연락하기</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div class="profile-img" aria-label="profile placeholder">SK</div>
+        <div>
+          <p>법학을 전공했지만 AI/SW로 진로를 전환했습니다. 1인 기업 <strong>이볼라르(Evollard)</strong>를 통해 미술품 위작검증 서비스를 만들고 있습니다.</p>
+          <p>코디세이 1기 본과정 진행 중. 양자 회로(IBM Quantum)와 LLM(Anthropic)을 결합한 도메인 응용에 관심이 많습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>Python · FastAPI · SQLAlchemy</li>
+        <li>JavaScript · React</li>
+        <li>SQL · SQLite · PostgreSQL</li>
+        <li>AWS · Linux</li>
+        <li>IBM Qiskit · Anthropic API</li>
+        <li>Git · GitHub Actions</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects (GitHub)</h2>
+      <div class="filter-bar">
+        <label>GitHub 사용자명:
+          <input id="github-user" type="text" value="anthropics" placeholder="username">
+        </label>
+        <button id="reload-projects" class="btn">불러오기</button>
+      </div>
+      <div id="projects-status" class="status"></div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <form id="contact-form" novalidate aria-label="문의 폼">
+        <label for="cf-name">이름</label>
+        <input type="text" id="cf-name" name="name" required aria-required="true" aria-describedby="err-name">
+        <span class="err" id="err-name" data-for="name" role="alert" aria-live="polite"></span>
+
+        <label for="cf-email">이메일</label>
+        <input type="email" id="cf-email" name="email" required aria-required="true" aria-describedby="err-email">
+        <span class="err" id="err-email" data-for="email" role="alert" aria-live="polite"></span>
+
+        <label for="cf-msg">메시지</label>
+        <textarea id="cf-msg" name="message" rows="5" required aria-required="true" aria-describedby="err-message"></textarea>
+        <span class="err" id="err-message" data-for="message" role="alert" aria-live="polite"></span>
+
+        <button type="submit" class="btn primary">보내기</button>
+        <p id="cf-success" class="success" hidden>메시지가 정상 처리되었습니다 (실제 전송은 미연동).</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 서강식 ·
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:kangsikseoul@gmail.com">Email</a>
+    </p>
+  </footer>
+
+  <button id="scroll-top" class="scroll-top" aria-label="scroll to top" hidden>↑</button>
+</body>
+</html>
